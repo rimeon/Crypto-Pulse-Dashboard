@@ -1,0 +1,490 @@
+/* ============================================================
+   CryptoPulse — style.css
+   Dark Gray Theme  |  Inter Font  |  Clean Component Styles
+   ============================================================ */
+
+/* ── 1. Design Tokens ───────────────────────────────────────── */
+:root {
+  --bg-base:     #111114;   /* page background       */
+  --bg-surface:  #1a1a1f;   /* card / panel          */
+  --bg-elevated: #222228;   /* inputs, sidebar items */
+  --bg-hover:    #2a2a32;   /* hover state           */
+  --border:      #2e2e36;   /* subtle dividers       */
+
+  --blue:        #3b82f6;   /* primary accent        */
+  --cyan:        #06b6d4;   /* chart gradient start  */
+  --indigo:      #818cf8;   /* chart gradient end    */
+  --green:       #22c55e;   /* positive / up         */
+  --red:         #ef4444;   /* negative / down       */
+  --yellow:      #facc15;   /* SMA-7 line            */
+  --orange:      #f97316;   /* SMA-25 line           */
+
+  --text-main:   #f4f4f5;
+  --text-muted:  #71717a;
+  --text-dim:    #3f3f46;
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+
+  --font:        'Inter', sans-serif;
+  --transition:  0.2s ease;
+}
+
+/* ── 2. Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font);
+  font-size: 14px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button { font-family: var(--font); cursor: pointer; }
+input  { font-family: var(--font); }
+img    { display: block; }
+ul     { list-style: none; }
+
+/* ── 3. Layout Wrapper ───────────────────────────────────────── */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── 4. Header ───────────────────────────────────────────────── */
+.cp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 54px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+.cp-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.cp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Live badge */
+.cp-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+
+.cp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+.cp-refresh-timer {
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Currency toggle buttons */
+.cp-currency-toggle {
+  display: flex;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.cp-currency-btn {
+  padding: 0.3rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.cp-currency-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ── 5. Main Content Area ────────────────────────────────────── */
+.cp-main {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .cp-main { grid-template-columns: 1fr; }
+  .cp-sidebar { display: none; }
+}
+
+/* ── 6. Sidebar ──────────────────────────────────────────────── */
+.cp-sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cp-sidebar-header {
+  padding: 1rem 1rem 0.5rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cp-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.cp-sidebar-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 13px;
+  width: 100%;
+}
+
+.cp-sidebar-search input::placeholder { color: var(--text-muted); }
+
+.cp-coin-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.25rem 0;
+}
+
+.cp-coin-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.cp-coin-item:hover  { background: var(--bg-hover); }
+.cp-coin-item.active {
+  background: var(--bg-elevated);
+  border-left-color: var(--blue);
+}
+
+.cp-coin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cp-coin-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cp-coin-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.cp-coin-item-sym {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── 7. Content Panel (right side) ──────────────────────────── */
+.cp-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── 8. Price Panel ──────────────────────────────────────────── */
+.cp-price-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cp-coin-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cp-coin-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.cp-coin-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cp-coin-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cp-price-right { text-align: right; }
+
+.cp-price-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-top: 0.35rem;
+}
+
+.cp-price-badge.up   { background: rgba(34,197,94,0.12);  color: var(--green); }
+.cp-price-badge.down { background: rgba(239,68,68,0.12);  color: var(--red); }
+
+/* ── 9. Chart Panel ──────────────────────────────────────────── */
+.cp-chart-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1rem 1.5rem;
+  gap: 0.75rem;
+}
+
+/* Controls row: time range + tools */
+.cp-chart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cp-time-range {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.cp-range-btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.cp-range-btn:hover  { background: var(--bg-hover); color: var(--text-main); }
+.cp-range-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.cp-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cp-tools-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+
+.cp-tool-btn {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.cp-tool-btn:hover        { background: var(--bg-hover); color: var(--text-main); }
+.cp-tool-btn.active       { background: var(--bg-elevated); color: var(--text-main); border-color: var(--blue); }
+.cp-tool-btn.sma7.active  { border-color: var(--yellow); color: var(--yellow); }
+.cp-tool-btn.sma25.active { border-color: var(--orange); color: var(--orange); }
+.cp-tool-btn.vol.active   { border-color: var(--indigo); color: var(--indigo); }
+
+/* Canvas wrapper */
+.cp-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.cp-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Chart loading overlay */
+.cp-chart-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17,17,20,0.6);
+  z-index: 10;
+  border-radius: var(--radius-md);
+}
+
+/* ── 10. Stats Grid ──────────────────────────────────────────── */
+.cp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  padding: 0 1.5rem 1rem;
+  flex-shrink: 0;
+}
+
+.cp-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.cp-stat-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.cp-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.cp-stat-value {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+/* ── 11. Loading / Error States ──────────────────────────────── */
+.cp-full-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 1rem;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.cp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cp-error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 2rem;
+}
+
+.cp-error-title { font-size: 15px; font-weight: 600; color: var(--red); }
+
+/* ── 12. Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
